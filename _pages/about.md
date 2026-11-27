@@ -14,19 +14,19 @@ redirect_from:
 
 </div>
 
-<h2 class="section-title" id="news"><span class="eyebrow">🔥</span>News</h2>
-
-<div id="sec-news" markdown="1">
-
-{% include_relative includes/news.md %}
-
-</div>
-
 <h2 class="section-title" id="work"><span class="eyebrow">🚀</span>Selected Work</h2>
 
 <div id="sec-work" markdown="0">
 
 {% include_relative includes/selected.md %}
+
+</div>
+
+<h2 class="section-title" id="news"><span class="eyebrow">🔥</span>News</h2>
+
+<div id="sec-news" markdown="1">
+
+{% include_relative includes/news.md %}
 
 </div>
 
