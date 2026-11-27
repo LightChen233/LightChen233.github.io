@@ -47,7 +47,8 @@
 
 <div class="stats">
   <div class="stat"><div class="num" id="total_cit">{{ site.data.stats.stats.citations }}</div><div class="lbl">Citations</div></div>
-  <div class="stat"><div class="num">{{ site.data.stats.stats.oral_papers }} · {{ site.data.stats.stats.best_paper_awards }}</div><div class="lbl">Oral Papers · Best Paper / Poster Awards</div></div>
+  <div class="stat"><div class="num">{{ site.data.stats.stats.oral_papers }}</div><div class="lbl">Oral Papers</div></div>
+  <div class="stat"><div class="num">{{ site.data.stats.stats.best_paper_awards }}</div><div class="lbl">Best Paper / Poster Awards</div></div>
   <div class="stat"><div class="num">{{ site.data.stats.stats.github_stars }}</div><div class="lbl">GitHub Stars</div></div>
 </div>
 </div>

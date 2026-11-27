@@ -325,7 +325,7 @@ body {
 .award-banner .a-title b { color: var(--gold); }
 
 /* Stat cards */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: .3em 0 .4em; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: .3em 0 .4em; }
 .stat {
   background: var(--surface);
   border: 1px solid var(--border);
