@@ -105,36 +105,6 @@ navLinks.forEach(function (a, i) {
     }
   }
 
-  /* ---------- news: show the latest few, expand on demand ---------- */
-  var NEWS_VISIBLE = 6;
-  var newsList = document.querySelector("#sec-news > ul");
-  if (newsList) {
-    var newsItems = [].slice.call(newsList.children);
-    if (newsItems.length > NEWS_VISIBLE + 1) {
-      var hidden = newsItems.slice(NEWS_VISIBLE);
-      hidden.forEach(function (li) { li.hidden = true; });
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "chip news-toggle";
-      btn.setAttribute("aria-expanded", "false");
-      var label = function (open) {
-        return open
-          ? '<i class="fas fa-chevron-up"></i> Show less'
-          : '<i class="fas fa-chevron-down"></i> Show all ' + newsItems.length + ' news';
-      };
-      btn.innerHTML = label(false);
-      btn.addEventListener("click", function () {
-        var open = btn.getAttribute("aria-expanded") !== "true";
-        hidden.forEach(function (li) { li.hidden = !open; });
-        btn.setAttribute("aria-expanded", String(open));
-        btn.innerHTML = label(open);
-        if (!open) newsList.scrollIntoView({ block: "nearest" });
-        onScroll();
-      });
-      newsList.parentNode.insertBefore(btn, newsList.nextSibling);
-    }
-  }
-
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
   onScroll();

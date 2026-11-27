@@ -552,19 +552,6 @@ a.chip:hover {
 .chip.chip-doi i { color: var(--accent); }
 .chip.chip-site i { color: var(--accent); }
 
-button.chip.news-toggle {
-  cursor: pointer;
-  font-family: inherit;
-  margin: .2em 0 .6em;
-  transition: transform .18s ease, color .18s ease, background .18s ease;
-}
-button.chip.news-toggle:hover {
-  transform: translateY(-2px);
-  color: var(--accent) !important;
-  border-color: var(--accent-ring) !important;
-  background: var(--accent-soft);
-}
-
 /* ==========================================================================
    PUBLICATIONS
    ========================================================================== */
