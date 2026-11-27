@@ -1,19 +1,36 @@
 <script>
-    $(document).ready(function () {
-        {% if site.google_scholar_stats_use_cdn %}
-        var gsDataBaseUrl = 'https://cdn.jsdelivr.net/gh/{{ site.repository }}@'
-        {% else %}
-        var gsDataBaseUrl = 'https://raw.githubusercontent.com/{{ site.repository }}/'
-        {% endif %}
-        $.getJSON(gsDataBaseUrl + "google-scholar-stats/gs_data.json", function (data) {
-            var totalCitation = data['citedby']
-            document.getElementById('total_cit').innerHTML = totalCitation;
-            var citationEles = document.getElementsByClassName('show_paper_citations')
-            Array.prototype.forEach.call(citationEles, element => {
-                var paperId = element.getAttribute('data')
-                var numCitations = data['publications'][paperId]['num_citations']
-                element.innerHTML = '| Citations: ' + numCitations;
-            });
-        });
+/* Google Scholar citation counter.
+   Number comes from the `google-scholar-stats` branch (updated daily by
+   .github/workflows/google_scholar_crawler.yaml). Until that data exists —
+   or if the fetch fails — the number rendered at build time from
+   _data/stats.yml stays in place, so the page never shows an empty stat. */
+(function () {
+  "use strict";
+
+  var el = document.getElementById("total_cit");
+  if (!el || !window.fetch) return;
+
+  {% if site.google_scholar_stats_use_cdn %}
+  var url = "https://cdn.jsdelivr.net/gh/{{ site.repository }}@google-scholar-stats/gs_data.json";
+  {% else %}
+  var url = "https://raw.githubusercontent.com/{{ site.repository }}/google-scholar-stats/gs_data.json";
+  {% endif %}
+
+  function format(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  var controller = window.AbortController ? new AbortController() : null;
+  if (controller) setTimeout(function () { controller.abort(); }, 6000);
+
+  fetch(url, { cache: "no-store", signal: controller ? controller.signal : undefined })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      var n = data && parseInt(data.citedby, 10);
+      if (!n || n <= 0) return;  // keep the build-time number
+      el.textContent = format(n);
+      el.title = "Google Scholar, updated " + (data.updated || "").slice(0, 10);
     })
+    .catch(function () { /* keep the build-time number */ });
+})();
 </script>

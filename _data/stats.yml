@@ -1,0 +1,9 @@
+# Single source of truth for the headline numbers on the homepage.
+# Update `citations` here (and `updated`) after checking Google Scholar;
+# if the google-scholar-stats branch exists, the live JSON overrides it.
+stats:
+  citations        : "4,600+"
+  github_stars     : "6,400+"
+  oral_papers      : 9
+  best_paper_awards: 3
+  updated          : "2026-11"

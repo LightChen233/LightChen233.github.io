@@ -2,8 +2,22 @@
   The page layout is fully custom (see _sass/_awesome.scss + _includes/qc-ui.html),
   so the theme's bundled jQuery/JS (main.min.js, greedy-nav, sticky sidebar) is not
   needed. Keeping it caused a recursive updateNav() error with the custom masthead.
-  The Google-Scholar stats widget was never wired up (no google-scholar-stats branch),
-  so its jQuery script was dropped as well.
 {% endcomment %}
 
 {% include analytics.html %}
+{% include fetch_google_scholar_stats.html %}
+
+<script>
+/* Open off-site links in a new tab; keep in-page anchors and mailto in place. */
+(function () {
+  var links = document.querySelectorAll('a[href^="http"]');
+  for (var i = 0; i < links.length; i++) {
+    var a = links[i];
+    if (a.hostname === location.hostname) continue;
+    a.target = "_blank";
+    var rel = (a.getAttribute("rel") || "").split(/\s+/);
+    if (rel.indexOf("noopener") === -1) rel.push("noopener");
+    a.setAttribute("rel", rel.join(" ").trim());
+  }
+})();
+</script>

@@ -1,23 +1,36 @@
-from scholarly import scholarly
-import jsonpickle
+"""Fetch Google Scholar stats for the homepage citation counter.
+
+Writes results/gs_data.json (read by _includes/fetch_google_scholar_stats.html)
+and results/gs_data_shieldsio.json. Exits non-zero when Scholar returns no
+citation count, so a blocked/captcha'd run never overwrites good data.
+"""
 import json
-from datetime import datetime
 import os
+import sys
+from datetime import datetime, timezone
 
-author: dict = scholarly.search_author_id(os.environ['GOOGLE_SCHOLAR_ID'])
-scholarly.fill(author, sections=['basics', 'indices', 'counts', 'publications'])
-name = author['name']
-author['updated'] = str(datetime.now())
-author['publications'] = {v['author_pub_id']:v for v in author['publications']}
-print(json.dumps(author, indent=2))
-os.makedirs('results', exist_ok=True)
-with open(f'results/gs_data.json', 'w') as outfile:
-    json.dump(author, outfile, ensure_ascii=False)
+from scholarly import scholarly
 
-shieldio_data = {
-  "schemaVersion": 1,
-  "label": "citations",
-  "message": f"{author['citedby']}",
+author = scholarly.search_author_id(os.environ["GOOGLE_SCHOLAR_ID"])
+scholarly.fill(author, sections=["basics", "indices", "counts"])
+
+citedby = author.get("citedby")
+if not isinstance(citedby, int) or citedby <= 0:
+    sys.exit(f"No citation count returned (got {citedby!r}); refusing to publish.")
+
+data = {
+    "name": author.get("name"),
+    "citedby": citedby,
+    "hindex": author.get("hindex"),
+    "i10index": author.get("i10index"),
+    "cites_per_year": author.get("cites_per_year", {}),
+    "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
 }
-with open(f'results/gs_data_shieldsio.json', 'w') as outfile:
-    json.dump(shieldio_data, outfile, ensure_ascii=False)
+
+os.makedirs("results", exist_ok=True)
+with open("results/gs_data.json", "w") as f:
+    json.dump(data, f, ensure_ascii=False)
+with open("results/gs_data_shieldsio.json", "w") as f:
+    json.dump({"schemaVersion": 1, "label": "citations", "message": str(citedby)}, f)
+
+print(json.dumps(data, indent=2, ensure_ascii=False))
