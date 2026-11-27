@@ -25,7 +25,7 @@
   <span class="focus-icon"><i class="fas fa-compass"></i></span>
   <span class="focus-body">
     <span class="focus-label">Currently exploring</span>
-    <span class="focus-text"><strong>RSI</strong> (reinforcement learning with self-improvement) · <strong>AI for Science</strong> · <strong>AI for Engineering</strong> — agents that improve themselves and accelerate scientific discovery. Happy to discuss!</span>
+    <span class="focus-text"><strong>RSI</strong> (recursive self-improvement) · <strong>AI for Science</strong> · <strong>AI for Engineering</strong> — agents that improve themselves and accelerate scientific discovery. Happy to discuss!</span>
   </span>
 </div>
 
