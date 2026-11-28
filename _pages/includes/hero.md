@@ -1,6 +1,6 @@
 <header class="hero" id="about-me">
 <div class="hero-aside">
-<img class="hero-avatar" src="{{ '/images/android-chrome-512x512.png' | relative_url }}" alt="Qiguang Chen">
+<img class="hero-avatar" src="{{ '/images/avatar.webp' | relative_url }}" width="384" height="384" alt="Qiguang Chen">
 <div class="hero-socials">
   <a href="mailto:charleschen2333@gmail.com" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
   <a href="https://scholar.google.com/citations?user=8j8AfF0AAAAJ" title="Google Scholar" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>

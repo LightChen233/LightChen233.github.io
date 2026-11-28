@@ -37,7 +37,7 @@
 </div>
 </div>
 <div class="feat-media">
-  <img src="{{ '/images/selected/cot-survey.webp' | relative_url }}" width="900" height="593" alt="The long chain-of-thought survey teaser: deep reasoning, feasible reflection and extensive exploration as three frontiers of long-CoT research." loading="lazy">
+  <img src="{{ '/images/selected/cot-survey.webp' | relative_url }}" width="900" height="516" alt="The long chain-of-thought survey teaser: deep reasoning, feasible reflection and extensive exploration as three frontiers of long-CoT research." loading="lazy">
 </div>
 </div>
 

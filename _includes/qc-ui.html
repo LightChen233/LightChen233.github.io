@@ -70,6 +70,7 @@ return hash ? document.getElementById(hash) : null;
   /* A section counts as "current" once its anchor line has passed just under
      the sticky masthead (CSS scroll-margin keeps the heading visible). */
   var masthead = document.querySelector(".masthead");
+  var lastActive = -2;
 
   function spy(y) {
 var offset = (masthead ? masthead.offsetHeight : 46) + 96;
@@ -82,6 +83,13 @@ for (var i = 0; i < sections.length; i++) {
 navLinks.forEach(function (a, i) {
   a.classList.toggle("active", i === active);
 });
+/* on phones the nav scrolls sideways: keep the active link in view */
+var navBar = navLinks.length ? navLinks[0].parentNode : null;
+if (active !== lastActive && navBar && navBar.scrollWidth > navBar.clientWidth && navLinks[active]) {
+  var link = navLinks[active];
+  navBar.scrollTo({ left: link.offsetLeft - (navBar.clientWidth - link.offsetWidth) / 2, behavior: "smooth" });
+}
+lastActive = active;
   }
 
   /* ---------- scroll reveal (progressive enhancement) ---------- */
@@ -103,6 +111,96 @@ navLinks.forEach(function (a, i) {
         io.observe(el);
       });
     }
+  }
+
+  /* ---------- publications: category filter + per-category collapse ----------
+     "All" shows, per category, every highlighted paper (🔥 / 🏆) plus enough
+     others to reach PUB_VISIBLE, with a "Show N more" button for the rest;
+     picking a category shows only that category, in full. Without JS every
+     paper stays visible. */
+  var pubRoot = document.getElementById("sec-publications");
+  var PUB_VISIBLE = 4;
+  var isHighlight = function (li) { return /^\s*(🔥|🏆)/.test(li.textContent); };
+  var groups = !pubRoot ? [] : [].slice.call(pubRoot.querySelectorAll("h2")).map(function (h) {
+    var list = h.nextElementSibling;
+    if (!list || list.tagName !== "UL") return null;
+    var items = [].slice.call(list.children);
+    var room = PUB_VISIBLE - items.filter(isHighlight).length;
+    var folded = items.filter(function (li) {
+      if (isHighlight(li)) return false;
+      return room-- <= 0;
+    });
+    return { head: h, list: list, items: items, folded: folded, expanded: false };
+  }).filter(Boolean);
+
+  if (groups.length > 1) {
+    var filterBar = document.createElement("div");
+    filterBar.className = "pub-filter";
+    filterBar.setAttribute("role", "group");
+    filterBar.setAttribute("aria-label", "Filter publications by area");
+
+    var makeChip = function (label, count) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.appendChild(document.createTextNode(label));
+      var n = document.createElement("span");
+      n.className = "n";
+      n.textContent = count;
+      b.appendChild(n);
+      filterBar.appendChild(b);
+      return b;
+    };
+
+    var setExpanded = function (g, on) {
+      g.expanded = on;
+      g.folded.forEach(function (li) { li.hidden = !on; });
+      if (g.more) {
+        g.more.textContent = on ? "Show fewer" : "Show " + g.folded.length + " more";
+        g.more.setAttribute("aria-expanded", on ? "true" : "false");
+      }
+    };
+
+    var total = groups.reduce(function (s, g) { return s + g.items.length; }, 0);
+    var allChip = makeChip("All", total);
+    groups.forEach(function (g) {
+      g.chip = makeChip(g.head.textContent.replace(/^[^A-Za-z0-9]+/, "").trim(), g.items.length);
+      if (g.folded.length) {
+        g.more = document.createElement("button");
+        g.more.type = "button";
+        g.more.className = "pub-more";
+        g.list.parentNode.insertBefore(g.more, g.list.nextSibling);
+        g.more.addEventListener("click", function () {
+          setExpanded(g, !g.expanded);
+          if (!g.expanded && g.head.getBoundingClientRect().top < 0) {
+            g.head.scrollIntoView({ block: "start" });
+          }
+        });
+      }
+    });
+
+    var selectGroup = function (idx) {  /* -1 = all */
+      groups.forEach(function (g, i) {
+        var show = idx === -1 || idx === i;
+        g.head.hidden = !show;
+        g.list.hidden = !show;
+        if (g.more) g.more.hidden = idx !== -1;
+        setExpanded(g, idx === i);
+        g.chip.classList.toggle("active", idx === i);
+        g.chip.setAttribute("aria-pressed", idx === i ? "true" : "false");
+      });
+      allChip.classList.toggle("active", idx === -1);
+      allChip.setAttribute("aria-pressed", idx === -1 ? "true" : "false");
+    };
+
+    allChip.addEventListener("click", function () { selectGroup(-1); });
+    groups.forEach(function (g, i) {
+      g.chip.addEventListener("click", function () { selectGroup(i); });
+    });
+
+    var glance = pubRoot.querySelector(".pub-glance");
+    var anchor = glance || groups[0].head;
+    anchor.parentNode.insertBefore(filterBar, glance ? glance.nextSibling : anchor);
+    selectGroup(-1);
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });

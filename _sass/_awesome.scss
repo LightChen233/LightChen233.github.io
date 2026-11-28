@@ -85,9 +85,9 @@ html { scroll-behavior: smooth; }
 [id^="sec-"] { scroll-margin-top: 110px; }
 
 @media (max-width: 640px) {
-  /* the nav wraps onto a second row on phones, so the masthead is taller */
+  /* the masthead stays a single row on phones (nav scrolls sideways) */
   #about-me,
-  [id^="sec-"] { scroll-margin-top: 172px; }
+  [id^="sec-"] { scroll-margin-top: 112px; }
 }
 body {
   background-color: var(--bg);
@@ -422,9 +422,13 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 300px;
+  /* one frame ratio for every card: figures are white-edged, so the
+     letterbox from `contain` blends into the frame */
+  aspect-ratio: 16 / 10;
   object-fit: contain;
   object-position: center;
+  padding: 6px;
+  box-sizing: border-box;
   background: #fff;
 }
 @media (prefers-color-scheme: dark) {
@@ -870,13 +874,27 @@ a.chip:hover {
   .tag-row, .award-banner { justify-content: center; }
   .feature, .feature:nth-child(even) { grid-template-columns: 1fr; gap: 1.1em; }
   .feature:nth-child(even) .feat-media { order: 0; }
-  .feat-media img { max-height: 240px; }
+  .feat-media img { aspect-ratio: 16 / 9; }
   .feat-mark { min-height: 92px; }
   .feat-info { text-align: left; }
   #sec-projects ul { grid-template-columns: 1fr; }
-  .qc-nav { justify-content: flex-start; }
-  .masthead__inner-wrap { flex-wrap: wrap; gap: .35rem; }
   .masthead .top-controls { display: none; }
+  /* one-row masthead: the nav scrolls sideways instead of wrapping */
+  .masthead__inner-wrap { flex-wrap: nowrap; gap: .6rem; padding: .45rem 1rem; }
+  .qc-nav {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 86%, transparent 100%);
+            mask-image: linear-gradient(90deg, #000 0, #000 86%, transparent 100%);
+  }
+  .qc-nav::-webkit-scrollbar { display: none; }
+  .qc-nav a { flex: 0 0 auto; white-space: nowrap; }
 }
 @media (max-width: 640px) {
   #main { padding: 0 1em !important; margin-top: 1em !important; }
@@ -894,6 +912,12 @@ a.chip:hover {
   .svc-label { flex-basis: auto; }
   .section-head h2 { font-size: 1.3rem; }
   .qc-nav a { padding: .38rem .5rem; font-size: .8rem; }
+  /* compact hero header: small avatar with the social buttons beside it */
+  .hero { gap: 1.1em; padding-top: .6em; }
+  .hero-aside { flex-direction: row; justify-content: center; gap: 16px; }
+  .hero-avatar { width: 92px; height: 92px; padding: 3px; }
+  .hero-socials { margin-top: 0; }
+  .hero-bio { text-align: left; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -937,6 +961,32 @@ a.chip:hover {
   color: var(--text-soft); background: var(--surface-2); border: 1px solid var(--border);
 }
 .pub-glance strong { color: var(--accent); font-weight: 800; margin-right: .18em; }
+
+/* ---------- publications: category filter + per-category collapse (qc-ui.html) ---------- */
+#sec-publications [hidden] { display: none !important; }
+.pub-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 1em 0 .3em; }
+.pub-filter button {
+  font: inherit; font-size: .8rem; font-weight: 600; line-height: 1.3;
+  padding: .4em .85em; border-radius: 999px; cursor: pointer;
+  color: var(--text-soft); background: var(--surface); border: 1px solid var(--border);
+  transition: color .15s ease, background .15s ease, border-color .15s ease;
+}
+.pub-filter button .n { margin-left: .4em; font-weight: 700; color: var(--muted); }
+.pub-filter button:hover { color: var(--accent); border-color: var(--accent-ring); }
+.pub-filter button.active { color: #fff; background: var(--accent); border-color: var(--accent); }
+.pub-filter button.active .n { color: rgba(255, 255, 255, .78); }
+.pub-more {
+  font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer;
+  margin: .5em 0 0; padding: .42em 1em; border: 0; border-radius: 999px;
+  color: var(--accent); background: var(--accent-soft);
+  transition: background .15s ease;
+}
+.pub-more:hover { background: var(--accent-ring); }
+@media (max-width: 640px) {
+  .pub-filter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .pub-filter::-webkit-scrollbar { display: none; }
+  .pub-filter button { flex: 0 0 auto; white-space: nowrap; }
+}
 
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity .62s ease, transform .62s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
