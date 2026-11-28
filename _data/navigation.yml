@@ -3,11 +3,11 @@ main:
   - title: "About"
     url: "/#about-me"
 
-  - title: "Work"
-    url: "/#sec-work"
-
   - title: "News"
     url: "/#sec-news"
+
+  - title: "Work"
+    url: "/#sec-work"
 
   - title: "Publications"
     url: "/#sec-publications"
