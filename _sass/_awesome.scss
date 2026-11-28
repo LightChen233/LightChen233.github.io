@@ -22,6 +22,7 @@
   --gold: #d9a40a;
   --gold-soft: rgba(217, 164, 10, 0.12);
   --gold-ring: rgba(217, 164, 10, 0.30);
+  --gold-ink: #8a6200;
   --shadow-sm: 0 1px 2px rgba(19, 23, 34, 0.05), 0 2px 6px rgba(19, 23, 34, 0.05);
   --shadow-md: 0 8px 24px -8px rgba(19, 23, 34, 0.14), 0 2px 8px rgba(19, 23, 34, 0.05);
   --shadow-lg: 0 22px 48px -16px rgba(19, 23, 34, 0.26);
@@ -49,6 +50,7 @@
     --gold: #f3c14a;
     --gold-soft: rgba(243, 193, 74, 0.13);
     --gold-ring: rgba(243, 193, 74, 0.32);
+    --gold-ink: #f3c14a;
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
     --shadow-md: 0 8px 26px -10px rgba(0, 0, 0, 0.62);
     --shadow-lg: 0 24px 50px -18px rgba(0, 0, 0, 0.72);
@@ -1003,17 +1005,17 @@ a.chip:hover {
   border-radius: 999px;
   box-shadow: 0 2px 8px rgba(211, 63, 60, .22);
 }
-/* rankings and counts sit beside an award pill without competing with it */
+/* rankings (Top x%) read as an honour in gold, beside the red award pill */
 .award-note.is-rank {
-  background: var(--surface-2) !important;
-  border-color: var(--border-strong) !important;
-  color: var(--text) !important;
+  background: var(--gold-soft) !important;
+  border-color: var(--gold-ring) !important;
+  color: var(--gold-ink) !important;
   box-shadow: none;
 }
 .award-note.is-info {
-  background: transparent !important;
-  border-color: var(--border-strong) !important;
-  color: var(--text-soft) !important;
+  background: var(--accent-soft) !important;
+  border-color: var(--accent-ring) !important;
+  color: var(--text) !important;
   font-weight: 700;
   box-shadow: none;
 }
