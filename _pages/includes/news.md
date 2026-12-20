@@ -6,7 +6,9 @@
  * @Description:
  *
 -->
+- <span class="news-date">2026.12</span> 🎉 Our 5 papers are accepted by **ICLR 2027**: [AuthBench](https://openreview.net/forum?id=BnfgChS6tY), [Competition Discovers, Cooperation Consolidates](https://openreview.net/forum?id=plmHDI1b7d), [Gödel Forest](https://openreview.net/forum?id=zmW328XhM1), [RSIBench-Data](https://openreview.net/forum?id=yeZb6GEcaO), and [MasterStudyBench](https://openreview.net/forum?id=nLXlq5njgS).
 - <span class="news-date is-gold">2026.11</span> 🎉 I am named a Top-20 nominee of the **2026 Baidu Scholarship**.
+- <span class="news-date">2026.09</span> 🎉 Our [The Scaling Laws of Skills in LLM Agent Systems](https://arxiv.org/abs/2605.16508) and [Agent2World](https://arxiv.org/abs/2512.22336) are accepted by **NeurIPS 2026**.
 - <span class="news-date">2026.08</span> 🎉 We release [VibeLifeBench](https://arxiv.org/abs/2608.10875), a benchmark for proactive and persistent life agents in a living world.
 - <span class="news-date">2026.08</span> 🎉 Our [OffSeeker](https://arxiv.org/abs/2601.18467) is accepted by **EMNLP 2026**, and [Learning the Boundary of Solvability](https://arxiv.org/abs/2512.01661) is accepted by **EMNLP 2026 (Findings)**.
 - <span class="news-date">2026.07</span> 🎉 We release [RSIBench-Data](https://arxiv.org/abs/2607.25886) for benchmarking data-centric research in recursive self-improvement.
